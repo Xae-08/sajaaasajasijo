@@ -1,0 +1,1230 @@
+/* ==========================================================================
+   Saja 2026 Wrapped — Page-Specific Components & Interactive Experiences
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   PAGE 1: Cover / Entrance
+   -------------------------------------------------------------------------- */
+.cover-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+}
+
+.cover-emblem {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+}
+
+.cover-orbit {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed rgba(246, 176, 196, 0.34);
+  animation: sparkleOrbit 28s linear infinite;
+}
+
+.cover-orbit::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 14px var(--accent-2);
+}
+
+.cover-year-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 245, 240, 0.08);
+  border: 1px solid var(--surface-border-strong);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--accent-2);
+}
+
+.cover-sublines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.cover-cta-wrap {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   PAGE 2: Three Years Ago (2023 -> 2026 Timeline)
+   -------------------------------------------------------------------------- */
+.timeline-card {
+  width: 100%;
+  padding: clamp(18px, 3.2vw, 28px);
+  margin-top: 18px;
+}
+
+.timeline-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 24px;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(199, 210, 254, 0.25), var(--accent), var(--accent-2));
+  z-index: 0;
+}
+
+.year-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.year-node:hover {
+  transform: translateY(-3px);
+}
+
+.year-dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(20, 24, 48, 0.92);
+  border: 2px solid rgba(199, 210, 254, 0.45);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  transition: all 0.35s var(--ease-spring);
+}
+
+.year-node.active .year-dot {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-color: #fff;
+  color: #16142a;
+  transform: scale(1.16);
+  box-shadow: 0 0 24px var(--accent-glow);
+}
+
+.year-label {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.year-node.active .year-label {
+  color: var(--text-primary);
+}
+
+.year-memory-box {
+  padding: 18px 20px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 246, 242, 0.06);
+  border: 1px solid var(--surface-border);
+  min-height: 102px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  animation: riseReveal 0.4s var(--ease-silk);
+}
+
+.year-memory-tag {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--accent-2);
+}
+
+.year-memory-text {
+  font-size: clamp(0.96rem, 2vw, 1.08rem);
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.counter-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.counter-pill {
+  padding: 14px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.counter-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.6vw, 2.15rem);
+  font-weight: 600;
+  color: var(--accent-2);
+}
+
+.counter-desc {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   PAGE 3: My Favorite Older Girl (Cute Bunnies + 3D Flip Cards)
+   -------------------------------------------------------------------------- */
+.older-hero-art {
+  width: 230px;
+  height: 148px;
+  margin: 4px auto 8px;
+}
+
+.flip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  width: 100%;
+  max-width: 720px;
+  margin-top: 18px;
+}
+
+.flip-card {
+  perspective: 1000px;
+  height: 142px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.72s var(--ease-spring);
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--surface-border);
+}
+
+.flip-front {
+  background: linear-gradient(155deg, rgba(255, 240, 244, 0.1), rgba(255, 210, 224, 0.05));
+  box-shadow: 0 12px 30px rgba(15, 5, 12, 0.3);
+}
+
+.flip-front:hover {
+  border-color: var(--accent);
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg, rgba(255, 194, 212, 0.22), rgba(255, 217, 154, 0.16));
+  border-color: var(--accent);
+  box-shadow: 0 14px 34px var(--accent-glow);
+}
+
+.flip-badge {
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--accent-2);
+}
+
+.flip-front-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.02rem, 2.2vw, 1.2rem);
+  color: var(--text-primary);
+}
+
+.flip-back-copy {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   PAGE 4: Looking Back At 2025 (Interactive Vintage Polaroid Deck)
+   -------------------------------------------------------------------------- */
+.polaroid-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 320px) 1fr;
+  gap: clamp(20px, 4vw, 38px);
+  align-items: center;
+  width: 100%;
+  max-width: 820px;
+  margin-top: 20px;
+}
+
+.polaroid-deck {
+  position: relative;
+  width: 100%;
+  height: 325px;
+  cursor: pointer;
+}
+
+.polaroid-card {
+  position: absolute;
+  inset: 0;
+  background: #fdf6ee;
+  border-radius: 10px;
+  padding: 14px 14px 20px;
+  box-shadow: 0 22px 45px rgba(8, 4, 2, 0.52);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.65s var(--ease-spring), opacity 0.5s ease;
+  color: #36251c;
+}
+
+.polaroid-art {
+  flex: 1;
+  border-radius: 6px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.polaroid-caption {
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  color: #4a3226;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.polaroid-card.pos-0 {
+  z-index: 4;
+  transform: translate(0, 0) rotate(-2deg) scale(1);
+}
+
+.polaroid-card.pos-0:hover {
+  transform: translate(0, -5px) rotate(-0.8deg) scale(1.02);
+}
+
+.polaroid-card.pos-1 {
+  z-index: 3;
+  transform: translate(12px, 8px) rotate(3.2deg) scale(0.96);
+  opacity: 0.92;
+}
+
+.polaroid-card.pos-2 {
+  z-index: 2;
+  transform: translate(-10px, 14px) rotate(-4.5deg) scale(0.92);
+  opacity: 0.8;
+}
+
+.polaroid-card.pos-3 {
+  z-index: 1;
+  transform: translate(6px, 20px) rotate(5deg) scale(0.88);
+  opacity: 0.62;
+}
+
+.polaroid-story {
+  text-align: left;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.polaroid-story-step {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.polaroid-story-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  color: var(--text-primary);
+}
+
+.polaroid-story-body {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.polaroid-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   PAGE 5: Your 2026 Stats (Wrapped Data Cards + Aura Ring)
+   -------------------------------------------------------------------------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  width: 100%;
+  max-width: 780px;
+  margin-top: 18px;
+}
+
+.stat-tile {
+  padding: 20px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-spring), border-color 0.3s ease;
+}
+
+.stat-tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stat-label {
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  color: var(--accent-2);
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3.2vw, 2.1rem);
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.stat-note {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.stat-bar-bg {
+  width: 100%;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 240, 242, 0.12);
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 1.3s var(--ease-silk);
+}
+
+.stat-secret {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 224, 232, 0.22);
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  color: var(--accent);
+  display: none;
+}
+
+.stat-tile.revealed .stat-secret {
+  display: block;
+  animation: riseReveal 0.35s var(--ease-silk);
+}
+
+/* --------------------------------------------------------------------------
+   PAGE 6: Four Seasons Of Us (Dynamic Theme & Particle Morpher)
+   -------------------------------------------------------------------------- */
+.season-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.season-tab {
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s var(--ease-spring);
+}
+
+.season-tab:hover {
+  transform: translateY(-2px);
+  color: var(--text-primary);
+}
+
+.season-tab.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #1c1016;
+  font-weight: 600;
+  border-color: transparent;
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+.season-showcase {
+  width: 100%;
+  max-width: 760px;
+  margin-top: 18px;
+  padding: clamp(20px, 3.5vw, 32px);
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+  align-items: center;
+  text-align: left;
+}
+
+.season-art-box {
+  width: 200px;
+  height: 200px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 250, 248, 0.06);
+  border: 1px solid var(--surface-border);
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+}
+
+.season-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.season-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.05rem);
+  color: var(--text-primary);
+}
+
+.season-mood {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.season-body {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   PAGE 7: If 2026 Was A Record (Interactive Spinning Vinyl)
+   -------------------------------------------------------------------------- */
+.vinyl-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: clamp(20px, 4vw, 36px);
+  align-items: center;
+  width: 100%;
+  max-width: 820px;
+  margin-top: 18px;
+}
+
+.turntable-wrap {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+.vinyl-disc {
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  animation: vinylSpin 7.5s linear infinite;
+  animation-play-state: paused;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
+}
+
+.vinyl-disc.spinning {
+  animation-play-state: running;
+}
+
+.tonearm-svg {
+  position: absolute;
+  top: 6px;
+  right: 2px;
+  width: 86px;
+  height: 135px;
+  transform-origin: 64px 20px;
+  transform: rotate(-18deg);
+  transition: transform 0.65s var(--ease-silk);
+  pointer-events: none;
+}
+
+.tonearm-svg.engaged {
+  transform: rotate(7deg);
+}
+
+.track-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.track-item {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  transition: all 0.28s var(--ease-spring);
+}
+
+.track-item:hover {
+  background: var(--surface-strong);
+  transform: translateX(4px);
+}
+
+.track-item.active {
+  background: rgba(242, 196, 150, 0.14);
+  border-color: var(--accent);
+}
+
+.track-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.track-num {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: var(--accent);
+  width: 24px;
+}
+
+.track-name {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.eq-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+  opacity: 0;
+}
+
+.track-item.active .eq-bars {
+  opacity: 1;
+}
+
+.eq-bar {
+  width: 3px;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+  transform-origin: bottom;
+  animation: eqDance 0.85s ease-in-out infinite;
+}
+
+.eq-bar:nth-child(2) { animation-delay: 0.22s; }
+.eq-bar:nth-child(3) { animation-delay: 0.44s; }
+
+.lyric-card {
+  margin-top: 4px;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 245, 238, 0.06);
+  border-left: 3px solid var(--accent);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   PAGE 8: Cozy Christmas 2026 (Fairy Lights, Snow Globe & Unwrap Gift)
+   -------------------------------------------------------------------------- */
+.fairy-lights-wrap {
+  width: 100%;
+  max-width: 780px;
+  height: 44px;
+  margin-bottom: 4px;
+}
+
+.christmas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  max-width: 820px;
+  margin-top: 14px;
+  align-items: stretch;
+}
+
+.xmas-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.snowglobe-btn {
+  width: 196px;
+  height: 210px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.25s ease;
+}
+
+.snowglobe-btn.shaking {
+  animation: snowGlobeShake 0.72s ease-in-out;
+}
+
+.gift-box-btn {
+  width: 175px;
+  height: 175px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.gift-box-btn:hover {
+  transform: scale(1.05);
+}
+
+.gift-box-btn.wiggle {
+  animation: giftWiggle 0.55s ease-in-out;
+}
+
+.xmas-note-revealed {
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(247, 210, 136, 0.12);
+  border: 1px solid rgba(247, 210, 136, 0.4);
+  animation: jarNotePop 0.6s var(--ease-spring);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.xmas-note-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.xmas-note-copy {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   PAGE 9: The Little Things Jar (Interactive Glass Jar of Love Notes)
+   -------------------------------------------------------------------------- */
+.jar-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: clamp(20px, 4vw, 34px);
+  align-items: center;
+  width: 100%;
+  max-width: 820px;
+  margin-top: 16px;
+}
+
+.jar-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.jar-btn {
+  width: 210px;
+  height: 240px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.jar-btn:hover {
+  transform: scale(1.04) translateY(-3px);
+}
+
+.jar-btn:active {
+  transform: scale(0.95);
+}
+
+.jar-note-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.drawn-note {
+  padding: 24px 24px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(155deg, rgba(255, 244, 246, 0.13), rgba(255, 224, 198, 0.08));
+  border: 1px solid var(--accent);
+  box-shadow: 0 18px 40px rgba(14, 4, 12, 0.38);
+  min-height: 156px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  animation: jarNotePop 0.55s var(--ease-spring);
+}
+
+.drawn-note-count {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--accent-2);
+}
+
+.drawn-note-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 2.5vw, 1.48rem);
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.jar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.all-notes-grid {
+  width: 100%;
+  max-width: 820px;
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  text-align: left;
+}
+
+.mini-jar-note {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   PAGE 10: Love Coupons ("redeemable tonight")
+   -------------------------------------------------------------------------- */
+.coupon-tally {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(248, 212, 147, 0.13);
+  border: 1px solid rgba(248, 212, 147, 0.36);
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.coupons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  width: 100%;
+  max-width: 820px;
+  margin-top: 16px;
+}
+
+.coupon-ticket {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 240, 232, 0.11), rgba(248, 178, 198, 0.08));
+  border: 1px dashed rgba(248, 212, 147, 0.45);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.3s var(--ease-spring), border-color 0.3s ease, background 0.3s ease;
+}
+
+.coupon-ticket::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 244, 224, 0.14) 50%, transparent 80%);
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.coupon-ticket:hover::before {
+  animation: shimmerSweep 0.9s ease forwards;
+}
+
+.coupon-ticket:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.coupon-ticket.claimed {
+  background: linear-gradient(145deg, rgba(248, 212, 147, 0.2), rgba(255, 173, 198, 0.16));
+  border-style: solid;
+  border-color: var(--accent);
+}
+
+.coupon-kicker {
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  color: var(--accent);
+}
+
+.coupon-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.04rem, 2.2vw, 1.2rem);
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.coupon-desc {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.coupon-stamp {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--accent);
+  background: rgba(24, 10, 18, 0.72);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transform: rotate(-9deg);
+  animation: stampSlam 0.45s var(--ease-spring) both;
+}
+
+/* --------------------------------------------------------------------------
+   PAGE 11: The Love Letter (Wax Seal Envelope -> Unfolded Parchment)
+   -------------------------------------------------------------------------- */
+.envelope-wrapper {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.sealed-envelope {
+  width: min(88vw, 370px);
+  height: 235px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #f7eadc, #ead4c0);
+  box-shadow: 0 26px 60px rgba(10, 3, 8, 0.58);
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-spring);
+}
+
+.sealed-envelope:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 125px;
+  background: linear-gradient(180deg, #e7ccb4, #f2dfd0);
+  clip-path: polygon(0 0, 100% 0, 50% 94%);
+  box-shadow: 0 6px 14px rgba(56, 28, 18, 0.14);
+}
+
+.wax-seal {
+  position: relative;
+  z-index: 3;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #c94662, #871c36 70%, #5b1022);
+  box-shadow: 0 8px 22px rgba(70, 10, 24, 0.5), inset 0 2px 5px rgba(255, 200, 212, 0.4);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #fce2c8;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.sealed-envelope:hover .wax-seal {
+  transform: scale(1.1);
+}
+
+.wax-seal.breaking {
+  animation: sealMelt 0.55s ease forwards;
+}
+
+.envelope-label {
+  position: absolute;
+  bottom: 18px;
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  color: #6b3844;
+}
+
+.letter-paper {
+  width: 100%;
+  max-width: 680px;
+  margin-top: 16px;
+  padding: clamp(24px, 4.5vw, 42px);
+  border-radius: 22px;
+  background: linear-gradient(170deg, rgba(255, 246, 236, 0.96), rgba(247, 233, 218, 0.94));
+  color: #361d24;
+  text-align: left;
+  box-shadow: 0 26px 65px rgba(8, 2, 8, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: jarNotePop 0.7s var(--ease-silk);
+}
+
+.letter-salutation {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-size: clamp(1.7rem, 3.6vw, 2.2rem);
+  font-weight: 700;
+  color: #7c243b;
+}
+
+.letter-para {
+  font-size: clamp(0.97rem, 2vw, 1.06rem);
+  line-height: 1.82;
+  color: #46262f;
+}
+
+.letter-signoff {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(124, 36, 59, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.letter-signature {
+  font-family: var(--font-hand);
+  font-size: 1.9rem;
+  color: #8b243f;
+}
+
+/* --------------------------------------------------------------------------
+   PAGE 12: Finale — Into 2027 With You
+   -------------------------------------------------------------------------- */
+.finale-scene {
+  width: 240px;
+  height: 132px;
+  margin: 4px auto 8px;
+}
+
+.finale-card {
+  width: 100%;
+  max-width: 650px;
+  margin-top: 16px;
+  padding: clamp(22px, 4vw, 34px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+
+.finale-question {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.2vw, 1.9rem);
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.finale-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 62px;
+  position: relative;
+  width: 100%;
+}
+
+.dodge-btn {
+  transition: transform 0.32s var(--ease-spring), opacity 0.3s ease;
+}
+
+.finale-tease {
+  font-family: var(--font-hand);
+  font-size: 1.38rem;
+  color: var(--accent-2);
+  min-height: 28px;
+}
+
+.celebration-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: jarNotePop 0.65s var(--ease-spring);
+}
+
+.keepsake-preview {
+  padding: 16px 22px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 245, 232, 0.08);
+  border: 1px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.finale-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 760px) {
+  .polaroid-layout,
+  .season-showcase,
+  .vinyl-layout,
+  .christmas-grid,
+  .jar-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .polaroid-deck {
+    height: 280px;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .polaroid-story,
+  .season-showcase,
+  .jar-note-stage {
+    text-align: center;
+  }
+
+  .polaroid-actions,
+  .jar-controls {
+    justify-content: center;
+  }
+
+  .season-art-box {
+    width: 160px;
+    height: 160px;
+  }
+
+  .flip-grid,
+  .stats-grid,
+  .coupons-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flip-card {
+    height: 124px;
+  }
+
+  .counter-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .turntable-wrap {
+    width: 215px;
+    height: 215px;
+  }
+
+  .vinyl-disc {
+    width: 196px;
+    height: 196px;
+  }
+}
